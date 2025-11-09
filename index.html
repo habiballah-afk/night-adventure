@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مغامرة ليلية - لعبة الأنمي الأسطورية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --void-black: #000000;
+            --deep-space: #0a0a0a;
+            --neon-white: #ffffff;
+            --neon-glow: #ffffff;
+            --dark-purple: #2d1b69;
+            --neon-purple: #8a2be2;
+            --neon-cyan: #00ffff;
+            --blood-red: #ff0000;
+            --developer-gold: #ffd700;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--void-black);
+            color: var(--neon-white);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* الكون والنجوم */
+        .universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(45, 27, 105, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(45, 27, 105, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, var(--void-black) 0%, var(--deep-space) 100%);
+            z-index: -2;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--neon-white);
+            border-radius: 50%;
+            animation: twinkle 8s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 1; }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, transparent, var(--neon-white), transparent);
+            opacity: 0;
+        }
+
+        /* زر المطور المخفي */
+        .dev-access-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--developer-gold);
+            border-radius: 50%;
+            color: var(--developer-gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0.3;
+        }
+
+        .dev-access-btn:hover {
+            opacity: 1;
+            background: rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 20px var(--developer-gold);
+            transform: scale(1.1);
+        }
+
+        /* لوحة تحكم المطور */
+        .dev-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 90%;
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--developer-gold);
+            border-radius: 20px;
+            padding: 2rem;
+            z-index: 1002;
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        .dev-panel.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .dev-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1001;
+            display: none;
+        }
+
+        .dev-overlay.active {
+            display: block;
+        }
+
+        .dev-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--developer-gold);
+            padding-bottom: 1rem;
+        }
+
+        .dev-title {
+            color: var(--developer-gold);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px var(--developer-gold);
+        }
+
+        .dev-input {
+            width: 100%;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--neon-purple);
+            border-radius: 10px;
+            color: var(--neon-white);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .dev-input:focus {
+            outline: none;
+            border-color: var(--developer-gold);
+            box-shadow: 0 0 15px var(--developer-gold);
+        }
+
+        .dev-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--developer-gold), var(--neon-purple));
+            border: none;
+            border-radius: 10px;
+            color: var(--void-black);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem 0;
+        }
+
+        .dev-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .dev-controls {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .dev-control {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            color: var(--neon-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        .dev-control:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--developer-gold);
+            transform: translateX(-5px);
+        }
+
+        .dev-control i {
+            margin-left: 0.5rem;
+            color: var(--developer-gold);
+        }
+
+        .dev-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .dev-section-title {
+            color: var(--developer-gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* بقية الستايلات نفس الموقع */
+        .cosmic-nav {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 1.5rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-white);
+            text-shadow: 
+                0 0 10px var(--neon-glow),
+                0 0 20px var(--neon-glow),
+                0 0 30px var(--neon-purple);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { text-shadow: 0 0 10px var(--neon-glow), 0 0 20px var(--neon-glow); }
+            50% { text-shadow: 0 0 20px var(--neon-glow), 0 0 40px var(--neon-purple); }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-portal {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-gate {
+            color: var(--neon-white);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-gate:hover {
+            border-color: var(--neon-white);
+            box-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .gateway {
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .gateway-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-white);
+            text-shadow: 
+                0 0 20px var(--neon-glow),
+                0 0 40px var(--neon-glow),
+                0 0 60px var(--neon-purple);
+            animation: glowPulse 3s ease-in-out infinite;
+            line-height: 1.2;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 20px var(--neon-glow),
+                    0 0 40px var(--neon-glow),
+                    0 0 60px var(--neon-purple);
+            }
+            50% { 
+                text-shadow: 
+                    0 0 30px var(--neon-glow),
+                    0 0 60px var(--neon-glow),
+                    0 0 90px var(--neon-purple);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: var(--neon-white);
+            text-shadow: 0 0 10px var(--neon-glow);
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .portal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .neon-btn {
+            background: transparent;
+            color: var(--neon-white);
+            padding: 1.2rem 2rem;
+            border: 2px solid var(--neon-white);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .neon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px var(--neon-glow);
+            transform: translateY(-2px);
+        }
+
+        .neon-btn.primary {
+            border-color: var(--neon-purple);
+        }
+
+        .neon-btn.primary:hover {
+            box-shadow: 0 0 30px var(--neon-purple);
+        }
+
+        .cosmic-section {
+            padding: 5rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--neon-white);
+            text-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        /* وسائط الاستعلام */
+        @media (max-width: 767px) {
+            .dev-panel {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .dev-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-portal {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-portal.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الكون -->
+    <div class="universe"></div>
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- زر الدخول للمطور (مخفي) -->
+    <button class="dev-access-btn" onclick="openDevPanel()">
+        <i class="fas fa-crown"></i>
+    </button>
+
+    <!-- لوحة تحكم المطور -->
+    <div class="dev-overlay" id="devOverlay"></div>
+    
+    <div class="dev-panel" id="devPanel">
+        <div class="dev-header">
+            <div class="dev-title">👑 لوحة تحكم المطور</div>
+            <div style="color: var(--developer-gold);">التحكم الكامل في النظام</div>
+        </div>
+
+        <div id="devLogin">
+            <input type="password" class="dev-input" id="devPassword" 
+                   placeholder="أدخل كلمة سر المطور" onkeypress="checkDevPassword(event)">
+            <button class="dev-btn" onclick="verifyDevPassword()">
+                <i class="fas fa-lock"></i>
+                دخول المطور
+            </button>
+        </div>
+
+        <div id="devControls" style="display: none;">
+            <div class="dev-section">
+                <div class="dev-section-title">📊 إدارة المحتوى</div>
+                <div class="dev-controls">
+                    <div class="dev-control" onclick="devAction('addNews')">
+                        <i class="fas fa-newspaper"></i>
+                        إضافة خبر جديد
+                    </div>
+                    <div class="dev-control" onclick="devAction('editContent')">
+                        <i class="fas fa-edit"></i>
+                        تعديل محتوى الموقع
+                    </div>
+                    <div class="dev-control" onclick="devAction('uploadMedia')">
+                        <i class="fas fa-upload"></i>
+                        رفع وسائط متعددة
+                    </div>
+                    <div class="dev-control" onclick="devAction('manageGallery')">
+                        <i class="fas fa-images"></i>
+                        إدارة المعرض
+                    </div>
+                </div>
+            </div>
+
+            <div class="dev-section">
+                <div class="dev-section-title">👥 إدارة المستخدمين</div>
+                <div class="dev-controls">
+                    <div class="dev-control" onclick="devAction('addAdmin')">
+                        <i class="fas fa-user-plus"></i>
+                        إضافة مشرف جديد
+                    </div>
+                    <div class="dev-control" onclick="devAction('manageUsers')">
+                        <i class="fas fa-users-cog"></i>
+                        إدارة جميع المستخدمين
+                    </div>
+                    <div class="dev-control" onclick="devAction('viewLogs')">
+                        <i class="fas fa-clipboard-list"></i>
+                        سجلات النظام
+                    </div>
+                    <div class="dev-control" onclick="devAction('banUser')">
+                        <i class="fas fa-ban"></i>
+                        حظر مستخدم
+                    </div>
+                </div>
+            </div>
+
+            <div class="dev-section">
+                <div class="dev-section-title">🎮 إدارة اللعبة</div>
+                <div class="dev-controls">
+                    <div class="dev-control" onclick="devAction('gameStats')">
+                        <i class="fas fa-chart-bar"></i>
+                        إحصائيات اللعبة
+                    </div>
+                    <div class="dev-control" onclick="devAction('serverStatus')">
+                        <i class="fas fa-server"></i>
+                        حالة السيرفر
+                    </div>
+                    <div class="dev-control" onclick="devAction('updateGame')">
+                        <i class="fas fa-download"></i>
+                        رفع تحديث جديد
+                    </div>
+                    <div class="dev-control" onclick="devAction('backupData')">
+                        <i class="fas fa-database"></i>
+                        نسخ احتياطي
+                    </div>
+                </div>
+            </div>
+
+            <div class="dev-section">
+                <div class="dev-section-title">⚙️ إعدادات متقدمة</div>
+                <div class="dev-controls">
+                    <div class="dev-control" onclick="devAction('siteSettings')">
+                        <i class="fas fa-cog"></i>
+                        إعدادات الموقع
+                    </div>
+                    <div class="dev-control" onclick="devAction('securitySettings')">
+                        <i class="fas fa-shield-alt"></i>
+                        إعدادات الأمان
+                    </div>
+                    <div class="dev-control" onclick="devAction('apiKeys')">
+                        <i class="fas fa-key"></i>
+                        مفاتيح API
+                    </div>
+                    <div class="dev-control" onclick="devAction('debugMode')">
+                        <i class="fas fa-bug"></i>
+                        وضع التصحيح
+                    </div>
+                </div>
+            </div>
+
+            <button class="dev-btn" onclick="closeDevPanel()" style="background: var(--blood-red);">
+                <i class="fas fa-times"></i>
+                إغلاق اللوحة
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <nav class="cosmic-nav">
+        <div class="nav-container">
+            <div class="logo">🌙 مغامرة ليلية</div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-portal" id="navPortal">
+                <a href="#gateway" class="nav-gate">الرئيسية</a>
+                <a href="#about" class="nav-gate">عن اللعبة</a>
+                <a href="#systems" class="nav-gate">الأنظمة</a>
+                <a href="#story" class="nav-gate">القصة</a>
+                <a href="#characters" class="nav-gate">الشخصيات</a>
+                <a href="#trailer" class="nav-gate">العرض الدعائي</a>
+                <a href="#store" class="nav-gate">المتجر</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- البوابة الرئيسية -->
+    <section class="gateway" id="gateway">
+        <div class="gateway-content">
+            <h1>مغامرة ليلية</h1>
+            <div class="subtitle">أسطورة تبدأ عندما يغيب النور</div>
+            
+            <div class="portal-buttons">
+                <button class="neon-btn primary" onclick="downloadGame()">
+                    <i class="fas fa-download"></i>
+                    تحميل اللعبة
+                </button>
+                <button class="neon-btn" onclick="watchTrailer()">
+                    <i class="fas fa-play"></i>
+                    المشاهدة
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- باقي الأقسام -->
+    <section class="cosmic-section" id="about">
+        <h2 class="section-title">عن اللعبة</h2>
+        <div style="text-align: center; color: var(--neon-white);">
+            <p>لعبة أنمي 2D تجمع بين الإثارة والمغامرة في عالم ليلي ساحر</p>
+        </div>
+    </section>
+
+    <section class="cosmic-section" id="systems">
+        <h2 class="section-title">أنظمة اللعبة</h2>
+        <div style="text-align: center; color: var(--neon-white);">
+            <p>أنظمة متقدمة للقتال والتطوير والاستكشاف</p>
+        </div>
+    </section>
+
+    <section class="cosmic-section" id="story">
+        <h2 class="section-title">القصة</h2>
+        <div style="text-align: center; color: var(--neon-white);">
+            <p>أسطورة تبدأ في عالم حيث يلتقي النور بالظلام</p>
+        </div>
+    </section>
+
+    <section class="cosmic-section" id="characters">
+        <h2 class="section-title">الشخصيات</h2>
+        <div style="text-align: center; color: var(--neon-white);">
+            <p>أبطال أسطوريون بخصائص فريدة</p>
+        </div>
+    </section>
+
+    <section class="cosmic-section" id="trailer">
+        <h2 class="section-title">العرض الدعائي</h2>
+        <div style="text-align: center; color: var(--neon-white);">
+            <p>شاهد أسطورة الليل تتجسد</p>
+        </div>
+    </section>
+
+    <section class="cosmic-section" id="store">
+        <h2 class="section-title">المتجر</h2>
+        <div style="text-align: center; color: var(--neon-white);">
+            <p>ادعم المغامرة واحصل على مكافآت حصرية</p>
+        </div>
+    </section>
+
+    <script>
+        // كلمة سر المطور
+        const DEVELOPER_PASSWORD = "الحمد الله علي كول شيء و صلي علي النبي";
+
+        // عناصر التحكم
+        const devPanel = document.getElementById('devPanel');
+        const devOverlay = document.getElementById('devOverlay');
+        const devLogin = document.getElementById('devLogin');
+        const devControls = document.getElementById('devControls');
+
+        // فتح لوحة المطور
+        function openDevPanel() {
+            devPanel.classList.add('active');
+            devOverlay.classList.add('active');
+            devLogin.style.display = 'block';
+            devControls.style.display = 'none';
+        }
+
+        // إغلاق لوحة المطور
+        function closeDevPanel() {
+            devPanel.classList.remove('active');
+            devOverlay.classList.remove('active');
+        }
+
+        // التحقق من كلمة السر
+        function verifyDevPassword() {
+            const password = document.getElementById('devPassword').value;
+            
+            if (password === DEVELOPER_PASSWORD) {
+                devLogin.style.display = 'none';
+                devControls.style.display = 'block';
+                document.getElementById('devPassword').value = '';
+            } else {
+                alert('❌ كلمة السر غير صحيحة');
+                document.getElementById('devPassword').value = '';
+                document.getElementById('devPassword').focus();
+            }
+        }
+
+        // التحقق عند الضغط على Enter
+        function checkDevPassword(event) {
+            if (event.key === 'Enter') {
+                verifyDevPassword();
+            }
+        }
+
+        // إجراءات المطور
+        function devAction(action) {
+            const actions = {
+                'addNews': '📰 فتح صفحة إضافة خبر جديد',
+                'editContent': '✏️ فتح محرر المحتوى',
+                'uploadMedia': '🔼 فتح صفحة رفع الوسائط',
+                'manageGallery': '🖼️ فتح إدارة المعرض',
+                'addAdmin': '👤 فتح صفحة إضافة مشرف',
+                'manageUsers': '👥 فتح إدارة المستخدمين',
+                'viewLogs': '📋 فتح سجلات النظام',
+                'banUser': '🚫 فتح صفحة حظر المستخدمين',
+                'gameStats': '📊 فتح إحصائيات اللعبة',
+                'serverStatus': '🖥️ فتح حالة السيرفر',
+                'updateGame': '🔄 فتح صفحة رفع التحديث',
+                'backupData': '💾 فتح النسخ الاحتياطي',
+                'siteSettings': '⚙️ فتح إعدادات الموقع',
+                'securitySettings': '🔒 فتح إعدادات الأمان',
+                'apiKeys': '🔑 فتح إدارة مفاتيح API',
+                'debugMode': '🐞 تفعيل وضع التصحيح'
+            };
+
+            if (actions[action]) {
+                alert('🚀 ' + actions[action]);
+                // هنا يمكنك إضافة الكود الفعلي لكل وظيفة
+            }
+        }
+
+        // إنشاء النجوم
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = window.innerWidth < 768 ? 100 : 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.cssText = `
+                    width: ${Math.random() * 2 + 1}px;
+                    height: ${Math.random() * 2 + 1}px;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation-delay: ${Math.random() * 8}s;
+                    opacity: ${0.1 + Math.random() * 0.9};
+                `;
+                container.appendChild(star);
+            }
+
+            setInterval(createShootingStar, 4000);
+        }
+
+        function createShootingStar() {
+            const container = document.getElementById('starsContainer');
+            const shooter = document.createElement('div');
+            shooter.className = 'shooting-star';
+            
+            const startX = Math.random() * 100;
+            const startY = Math.random() * 30;
+            
+            shooter.style.cssText = `
+                left: ${startX}%;
+                top: ${startY}%;
+                animation: shootStar 2s linear;
+            `;
+
+            container.appendChild(shooter);
+            setTimeout(() => shooter.remove(), 2000);
+        }
+
+        // إضافة animation للشهب
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shootStar {
+                0% {
+                    transform: translateX(0) translateY(0);
+                    opacity: 1;
+                    width: 2px;
+                }
+                100% {
+                    transform: translateX(-100vw) translateY(100vh);
+                    opacity: 0;
+                    width: 100px;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // قائمة الجوال
+        function toggleMobileMenu() {
+            const portal = document.getElementById('navPortal');
+            portal.classList.toggle('active');
+        }
+
+        // التهيئة
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-gate').forEach(link => {
+            link.addEventListener('click', () => {
+                const portal = document.getElementById('navPortal');
+                portal.classList.remove('active');
+            });
+        });
+
+        // الوظائف الأساسية
+        function downloadGame() {
+            window.open('https://example.com/download/night-adventure', '_blank');
+        }
+
+        function watchTrailer() {
+            const trailerSection = document.getElementById('trailer');
+            trailerSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إغلاق لوحة المطور عند النقر خارجها
+        devOverlay.addEventListener('click', closeDevPanel);
+    </script>
+</body>
+</html>
