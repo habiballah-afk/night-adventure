@@ -23,6 +23,7 @@
             --neon-cyan: #00ffff;
             --blood-red: #ff0000;
             --developer-gold: #ffd700;
+            --section-bg: rgba(10, 10, 10, 0.7);
         }
 
         html {
@@ -245,7 +246,7 @@
             text-align: center;
         }
 
-        /* بقية الستايلات نفس الموقع */
+        /* بقية الستايلات */
         .cosmic-nav {
             background: rgba(0, 0, 0, 0.95);
             backdrop-filter: blur(20px);
@@ -416,6 +417,430 @@
             text-shadow: 0 0 10px var(--neon-glow);
         }
 
+        /* أنماط جديدة للمحتوى الموسع */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--section-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--neon-purple);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-white);
+        }
+
+        .feature-desc {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .character-card {
+            background: var(--section-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .character-card:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .character-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, var(--dark-purple), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .character-info {
+            padding: 1.5rem;
+        }
+
+        .character-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--neon-white);
+        }
+
+        .character-role {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .character-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .story-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .story-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            width: 2px;
+            background: var(--neon-purple);
+            transform: translateX(50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            right: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 0;
+        }
+
+        .timeline-content {
+            background: var(--section-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-title {
+            color: var(--neon-purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-desc {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .system-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+            justify-content: center;
+        }
+
+        .system-item {
+            flex: 1;
+            min-width: 250px;
+            background: var(--section-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .system-item:hover {
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+        }
+
+        .system-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-cyan);
+        }
+
+        .system-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--neon-white);
+        }
+
+        .system-desc {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .trailer-container {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+        }
+
+        .trailer-placeholder {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(45deg, var(--dark-purple), var(--void-black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--neon-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trailer-placeholder:hover {
+            background: linear-gradient(45deg, var(--neon-purple), var(--dark-purple));
+        }
+
+        .trailer-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .store-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .store-item {
+            background: var(--section-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .store-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--developer-gold);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .store-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--dark-purple), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .store-info {
+            padding: 1.5rem;
+        }
+
+        .store-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--neon-white);
+        }
+
+        .store-price {
+            color: var(--developer-gold);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .store-desc {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .store-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(45deg, var(--developer-gold), var(--neon-purple));
+            border: none;
+            border-radius: 8px;
+            color: var(--void-black);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .store-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .news-section {
+            margin-top: 5rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .news-card {
+            background: var(--section-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+        }
+
+        .news-img {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, var(--dark-purple), var(--neon-purple));
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--neon-white);
+        }
+
+        .news-excerpt {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .news-link {
+            color: var(--neon-purple);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: var(--section-bg);
+            padding: 3rem 1.5rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--neon-white);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-purple);
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--neon-purple);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
         /* وسائط الاستعلام */
         @media (max-width: 767px) {
             .dev-panel {
@@ -444,6 +869,32 @@
             
             .nav-portal.active {
                 display: flex;
+            }
+
+            .gateway-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .story-timeline::before {
+                right: 30px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 60px);
+                right: 0 !important;
+                left: 0 !important;
+            }
+
+            .trailer-placeholder {
+                height: 250px;
             }
         }
     </style>
@@ -589,6 +1040,7 @@
                 <a href="#characters" class="nav-gate">الشخصيات</a>
                 <a href="#trailer" class="nav-gate">العرض الدعائي</a>
                 <a href="#store" class="nav-gate">المتجر</a>
+                <a href="#news" class="nav-gate">الأخبار</a>
             </div>
         </div>
     </nav>
@@ -597,7 +1049,7 @@
     <section class="gateway" id="gateway">
         <div class="gateway-content">
             <h1>مغامرة ليلية</h1>
-            <div class="subtitle">أسطورة تبدأ عندما يغيب النور</div>
+            <div class="subtitle">أسطورة تبدأ عندما يغيب النور<br>لعبة أنمي 2D تجمع بين الإثارة والمغامرة في عالم ليلي ساحر</div>
             
             <div class="portal-buttons">
                 <button class="neon-btn primary" onclick="downloadGame()">
@@ -606,54 +1058,275 @@
                 </button>
                 <button class="neon-btn" onclick="watchTrailer()">
                     <i class="fas fa-play"></i>
-                    المشاهدة
+                    مشاهدة العرض الدعائي
+                </button>
+                <button class="neon-btn" onclick="scrollToSection('about')">
+                    <i class="fas fa-info-circle"></i>
+                    تعرف أكثر
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- باقي الأقسام -->
+    <!-- عن اللعبة -->
     <section class="cosmic-section" id="about">
         <h2 class="section-title">عن اللعبة</h2>
-        <div style="text-align: center; color: var(--neon-white);">
-            <p>لعبة أنمي 2D تجمع بين الإثارة والمغامرة في عالم ليلي ساحر</p>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p style="color: var(--neon-white); font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                "مغامرة ليلية" هي لعبة أنمي ثنائية الأبعاد تجمع بين عناصر المغامرة والقتال والغموض في عالم ليلي ساحر. 
+                انطلق في رحلة لا تُنسى مع أبطال أسطوريين واكتشف أسرار الليل المخفية.
+            </p>
+        </div>
+        
+        <div class="content-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3 class="feature-title">لعب سلس</h3>
+                <p class="feature-desc">تحكم سلس واستجابة فورية مع نظام تحكم مصمم خصيصًا لتجربة لعب مريحة وممتعة.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">جرافيك أنمي رائع</h3>
+                <p class="feature-desc">استمتع برسومات أنمي احترافية ثنائية الأبعاد مع تأثيرات بصرية مذهلة تنبض بالحياة.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌙</div>
+                <h3 class="feature-title">عالم ليلي ساحر</h3>
+                <p class="feature-desc">استكشف عوالم ليلية ساحرة مليئة بالأسرار والغموض والمخلوقات الأسطورية.</p>
+            </div>
         </div>
     </section>
 
+    <!-- أنظمة اللعبة -->
     <section class="cosmic-section" id="systems">
         <h2 class="section-title">أنظمة اللعبة</h2>
-        <div style="text-align: center; color: var(--neon-white);">
-            <p>أنظمة متقدمة للقتال والتطوير والاستكشاف</p>
+        <div class="system-showcase">
+            <div class="system-item">
+                <div class="system-icon">⚔️</div>
+                <h3 class="system-title">نظام القتال</h3>
+                <p class="system-desc">نظام قتال ديناميكي مع حركات خاصة وتحركات مركبة تتيح لك خوض معارك ملحمية.</p>
+            </div>
+            
+            <div class="system-item">
+                <div class="system-icon">📚</div>
+                <h3 class="system-title">نظام التطوير</h3>
+                <p class="system-desc">طور شخصيتك ومهاراتك من خلال شجرة مهارات شاملة تتيح لك تخصيص أسلوب لعبك.</p>
+            </div>
+            
+            <div class="system-item">
+                <div class="system-icon">🔍</div>
+                <h3 class="system-title">نظام الاستكشاف</h3>
+                <p class="system-desc">استكشف عوالم شاسعة مليئة بالأسرار والكنوز المخفية والمهام الجانبية المثيرة.</p>
+            </div>
         </div>
     </section>
 
+    <!-- القصة -->
     <section class="cosmic-section" id="story">
         <h2 class="section-title">القصة</h2>
-        <div style="text-align: center; color: var(--neon-white);">
-            <p>أسطورة تبدأ في عالم حيث يلتقي النور بالظلام</p>
+        <div class="story-timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 class="timeline-title">بداية الرحلة</h3>
+                    <p class="timeline-desc">تبدأ القصة عندما يكتشف البطل قوة خفية داخل نفسه خلال ليلة اكتمال القمر، مما يدفعه للانطلاق في رحلة لاكتشاف أسرار هذه القوة.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 class="timeline-title">لقاء الحلفاء</h3>
+                    <p class="timeline-desc">خلال رحلته، يلتقي البطل بحلفاء جدد يمتلكون قدرات فريدة، ويشكلون معًا فريقًا لمجابهة الأخطار التي تهدد عالم الليل.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 class="timeline-title">مواجهة الظلام</h3>
+                    <p class="timeline-desc">يكتشف الفريق وجود قوة شريرة تهدد بابتلاع عالم الليل، ويجب عليهم جمع القوى والاستعداد للمواجهة النهائية.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 class="timeline-title">المصير النهائي</h3>
+                    <p class="timeline-desc">في المعركة الأخيرة، يتحد الفريق لمواجهة مصدر الشر واستعادة التوازن لعالم الليل، في مواجهة ستحدد مصير الجميع.</p>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- الشخصيات -->
     <section class="cosmic-section" id="characters">
         <h2 class="section-title">الشخصيات</h2>
-        <div style="text-align: center; color: var(--neon-white);">
-            <p>أبطال أسطوريون بخصائص فريدة</p>
+        <div class="character-grid">
+            <div class="character-card">
+                <div class="character-img">⚔️</div>
+                <div class="character-info">
+                    <h3 class="character-name">المحارب</h3>
+                    <div class="character-role">بطل القوة والصلابة</div>
+                    <p class="character-desc">محارب شجاع يتمتع بقوة بدنية هائلة ومهارة قتالية استثنائية. يمتاز بصدقه وإخلاصه في الدفاع عن الأبرياء.</p>
+                </div>
+            </div>
+            
+            <div class="character-card">
+                <div class="character-img">🛡️</div>
+                <div class="character-info">
+                    <h3 class="character-name">المرتزق</h3>
+                    <div class="character-role">مقاتل مرن وسريع</div>
+                    <p class="character-desc">مقاتل محترف يتمتع بسرعة فائقة وخفة حركة. يتقن استخدام الأسلحة المختلفة ويتكيف مع أي موقف ببراعة.</p>
+                </div>
+            </div>
+            
+            <div class="character-card">
+                <div class="character-img">🔮</div>
+                <div class="character-info">
+                    <h3 class="character-name">الساحر</h3>
+                    <div class="character-role">سيد القوى الغامضة</div>
+                    <p class="character-desc">عالم غامض يتحكم في قوى الليل السحرية. يمتلك معرفة عميقة بالطقوس القديمة وقدرة على توجيه الطاقة الكونية.</p>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- العرض الدعائي -->
     <section class="cosmic-section" id="trailer">
         <h2 class="section-title">العرض الدعائي</h2>
-        <div style="text-align: center; color: var(--neon-white);">
-            <p>شاهد أسطورة الليل تتجسد</p>
+        <div class="trailer-container">
+            <div class="trailer-placeholder" onclick="playTrailer()">
+                <div class="trailer-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <h3>انقر لمشاهدة العرض الدعائي</h3>
+                <p>استعد لرحلة لا تُنسى في عالم الليل الساحر</p>
+            </div>
         </div>
     </section>
 
+    <!-- المتجر -->
     <section class="cosmic-section" id="store">
         <h2 class="section-title">المتجر</h2>
-        <div style="text-align: center; color: var(--neon-white);">
-            <p>ادعم المغامرة واحصل على مكافآت حصرية</p>
+        <div class="store-items">
+            <div class="store-item">
+                <div class="store-img">🎮</div>
+                <div class="store-info">
+                    <h3 class="store-title">اللعبة الأساسية</h3>
+                    <div class="store-price">$29.99</div>
+                    <p class="store-desc">احصل على اللعبة الكاملة مع جميع الميزات الأساسية والمحتوى الرئيسي.</p>
+                    <button class="store-btn">شراء الآن</button>
+                </div>
+            </div>
+            
+            <div class="store-item">
+                <div class="store-img">🌟</div>
+                <div class="store-info">
+                    <h3 class="store-title">باقة المحترفين</h3>
+                    <div class="store-price">$49.99</div>
+                    <p class="store-desc">اللعبة الكاملة + محتوى إضافي حصري + أزياء خاصة + مزايا مبكرة.</p>
+                    <button class="store-btn">شراء الآن</button>
+                </div>
+            </div>
+            
+            <div class="store-item">
+                <div class="store-img">👑</div>
+                <div class="store-info">
+                    <h3 class="store-title">باقة الأسطورة</h3>
+                    <div class="store-price">$79.99</div>
+                    <p class="store-desc">كل محتويات الباقة السابقة + الموسيقى التصويرية + كتاب الفن الرسمي.</p>
+                    <button class="store-btn">شراء الآن</button>
+                </div>
+            </div>
         </div>
     </section>
+
+    <!-- الأخبار -->
+    <section class="cosmic-section news-section" id="news">
+        <h2 class="section-title">آخر الأخبار</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img"></div>
+                <div class="news-content">
+                    <div class="news-date">15 مارس 2023</div>
+                    <h3 class="news-title">الإصدار الرسمي للعبة</h3>
+                    <p class="news-excerpt">تم الإعلان عن موعد الإصدار الرسمي للعبة "مغامرة ليلية" في جميع المنصات.</p>
+                    <a href="#" class="news-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-img"></div>
+                <div class="news-content">
+                    <div class="news-date">28 فبراير 2023</div>
+                    <h3 class="news-title">مسابقة التصميم</h3>
+                    <p class="news-excerpt">أعلنت الشركة عن مسابقة لتصميم شخصيات جديدة قد تظهر في التحديثات القادمة.</p>
+                    <a href="#" class="news-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-img"></div>
+                <div class="news-content">
+                    <div class="news-date">10 فبراير 2023</div>
+                    <h3 class="news-title">تحديث الأنظمة</h3>
+                    <p class="news-excerpt">تم الكشف عن تحديثات جديدة لأنظمة القتال والتطوير في اللعبة.</p>
+                    <a href="#" class="news-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن اللعبة</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">عن اللعبة</a></li>
+                    <li><a href="#story">القصة</a></li>
+                    <li><a href="#characters">الشخصيات</a></li>
+                    <li><a href="#systems">الأنظمة</a></li>
+                    <li><a href="#trailer">العرض الدعائي</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الدعم</h3>
+                <ul class="footer-links">
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">الدعم الفني</a></li>
+                    <li><a href="#">الإبلاغ عن مشكلة</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>المتجر</h3>
+                <ul class="footer-links">
+                    <li><a href="#store">المنتجات</a></li>
+                    <li><a href="#">شروط الخدمة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الاسترجاع</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>تابعنا</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1rem;">ابق على اطلاع بآخر الأخبار والتحديثات</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 مغامرة ليلية. جميع الحقوق محفوظة.
+        </div>
+    </footer>
 
     <script>
         // كلمة سر المطور
@@ -792,6 +1465,17 @@
             portal.classList.toggle('active');
         }
 
+        // التمرير إلى قسم معين
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تشغيل العرض الدعائي
+        function playTrailer() {
+            alert('🎬 سيتم تشغيل العرض الدعائي الآن!');
+            // هنا يمكنك إضافة كود لتشغيل الفيديو الفعلي
+        }
+
         // التهيئة
         document.addEventListener('DOMContentLoaded', function() {
             createStars();
@@ -811,8 +1495,7 @@
         }
 
         function watchTrailer() {
-            const trailerSection = document.getElementById('trailer');
-            trailerSection.scrollIntoView({ behavior: 'smooth' });
+            scrollToSection('trailer');
         }
 
         // إغلاق لوحة المطور عند النقر خارجها
